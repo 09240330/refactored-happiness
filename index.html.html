@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>定制设计师 · 提成记录 · 玻璃门提醒</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+    body {
+      background: #f5f3f0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 16px 12px 32px;
+    }
+    .app {
+      max-width: 640px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 32px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+      padding: 24px 20px 32px;
+      transition: all 0.2s;
+    }
+    .header {
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .header h1 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #3b2e26, #6b4f3a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .badge {
+      background: #ede7e1;
+      color: #5b4a3c;
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 40px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* —— 顶部汇总卡片 (四块) —— */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .summary-card {
+      background: #faf8f5;
+      border-radius: 20px;
+      padding: 14px 8px 10px;
+      border: 1px solid #efe4d8;
+      box-shadow: inset 0 1px 3px rgba(255, 255, 255, 0.8), 0 2px 4px rgba(0, 0, 0, 0.02);
+      text-align: center;
+      transition: 0.1s;
+    }
+    .summary-label {
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: #8b7a6b;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      white-space: nowrap;
+    }
+    .summary-value {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #2b221c;
+      line-height: 1.2;
+      word-break: break-word;
+    }
+    .summary-value small {
+      font-size: 0.7rem;
+      font-weight: 400;
+      color: #9c8b7a;
+      margin-left: 2px;
+    }
+    .summary-card.highlight {
+      background: #fff4e8;
+      border-color: #e6d3c0;
+    }
+    .summary-card.highlight .summary-value {
+      color: #b45a2b;
+    }
+
+    /* 月份筛选条 */
+    .month-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      background: #faf8f5;
+      padding: 10px 14px;
+      border-radius: 40px;
+      border: 1px solid #e9e0d7;
+    }
+    .month-bar label {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #5b4a3c;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .month-bar input[type="month"] {
+      border: 1px solid #ddd2c8;
+      border-radius: 40px;
+      padding: 8px 16px;
+      font-size: 0.9rem;
+      background: white;
+      color: #2b221c;
+      font-weight: 500;
+      outline: none;
+      cursor: pointer;
+    }
+    .month-bar input[type="month"]:focus {
+      border-color: #b8a48e;
+    }
+    .month-bar .clear-month {
+      background: transparent;
+      border: 1px solid #ddd2c8;
+      color: #9c8b7a;
+      padding: 6px 16px;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .month-bar .clear-month:hover {
+      background: #f0eae4;
+      border-color: #b8a48e;
+      color: #5b4a3c;
+    }
+
+    /* 添加区域 */
+    .add-section {
+      background: #faf8f5;
+      border-radius: 24px;
+      padding: 20px 18px;
+      margin-bottom: 24px;
+      border: 1px solid #e9e0d7;
+    }
+    .add-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #4d3e33;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .form-group {
+      flex: 1 1 140px;
+      min-width: 120px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #8b7a6b;
+      margin-bottom: 5px;
+      letter-spacing: 0.3px;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #ddd2c8;
+      border-radius: 16px;
+      font-size: 1rem;
+      background: #ffffff;
+      transition: 0.15s;
+      color: #2b221c;
+      font-weight: 500;
+    }
+    .form-group input:focus {
+      outline: none;
+      border-color: #b8a48e;
+      box-shadow: 0 0 0 3px rgba(184, 164, 142, 0.2);
+    }
+
+    /* 下单玻璃门 checkbox 行 */
+    .glass-check-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      background: #fffaf4;
+      padding: 10px 16px;
+      border-radius: 40px;
+      border: 1px solid #efe0d2;
+    }
+    .glass-check-row .icon-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .glass-check-row .icon-btn input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: #b45a2b;
+      cursor: pointer;
+    }
+    .glass-check-row .icon-btn span {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #5b4a3c;
+    }
+    .glass-check-row .hint {
+      font-size: 0.7rem;
+      color: #b8a48e;
+      margin-left: auto;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: #3e2f25;
+      border: none;
+      color: white;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 14px;
+      border-radius: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: 0.15s;
+      box-shadow: 0 6px 14px rgba(62, 47, 37, 0.2);
+    }
+    .btn-primary:hover {
+      background: #2b1f17;
+      transform: scale(0.99);
+    }
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    /* 列表区域 */
+    .list-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .list-header h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #4d3e33;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .list-header h2 span {
+      background: #e9e0d7;
+      padding: 2px 10px;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      color: #5b4a3c;
+      font-weight: 500;
+    }
+    .clear-btn {
+      background: transparent;
+      border: 1px solid #ddd2c8;
+      color: #9c8b7a;
+      font-size: 0.75rem;
+      padding: 6px 14px;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: 0.15s;
+      font-weight: 500;
+    }
+    .clear-btn:hover {
+      background: #f0eae4;
+      border-color: #b8a48e;
+      color: #5b4a3c;
+    }
+
+    .order-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 500px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .order-item {
+      background: #fefcf9;
+      border: 1px solid #ece3db;
+      border-radius: 18px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      transition: 0.1s;
+      animation: fadeIn 0.25s ease;
+      gap: 10px;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .order-info {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+      min-width: 180px;
+    }
+    .order-name-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .order-name {
+      font-weight: 600;
+      color: #2b221c;
+      font-size: 1rem;
+      word-break: break-word;
+    }
+    .tag {
+      font-size: 0.65rem;
+      background: #e9e0d7;
+      color: #5b4a3c;
+      padding: 2px 10px;
+      border-radius: 40px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .tag.glass-yes {
+      background: #d9e6d3;
+      color: #2d6a2d;
+    }
+    .tag.glass-no {
+      background: #f0e0d6;
+      color: #a0522d;
+    }
+
+    .order-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.8rem;
+      color: #9c8b7a;
+      font-weight: 400;
+      align-items: center;
+    }
+
+    /* 玻璃门图标按钮（点选下单） */
+    .glass-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #f5efe9;
+      border: 1px solid #e2d5c9;
+      padding: 4px 10px 4px 8px;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #5b4a3c;
+      cursor: pointer;
+      transition: 0.15s;
+      user-select: none;
+    }
+    .glass-toggle:hover {
+      background: #efe6de;
+      border-color: #cbb9a8;
+    }
+    .glass-toggle .glass-icon {
+      font-size: 1rem;
+      line-height: 1;
+    }
+    .glass-toggle .glass-text {
+      font-size: 0.7rem;
+    }
+    .glass-toggle.checked {
+      background: #d9e6d3;
+      border-color: #a8c4a0;
+      color: #2d6a2d;
+    }
+    .glass-toggle.checked .glass-icon {
+      color: #2d6a2d;
+    }
+
+    /* 到账状态切换 */
+    .status-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #f5efe9;
+      border: 1px solid #e2d5c9;
+      padding: 4px 12px 4px 10px;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #5b4a3c;
+      cursor: pointer;
+      transition: 0.15s;
+      user-select: none;
+    }
+    .status-toggle:hover {
+      background: #efe6de;
+      border-color: #cbb9a8;
+    }
+    .status-toggle .status-icon {
+      font-size: 0.9rem;
+    }
+    .status-toggle.settled {
+      background: #d9e6d3;
+      border-color: #a8c4a0;
+      color: #2d6a2d;
+    }
+    .status-toggle.pending {
+      background: #fdf0e2;
+      border-color: #e6c9a8;
+      color: #b45a2b;
+    }
+
+    .order-amount {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #3e2f25;
+      white-space: nowrap;
+      display: flex;
+      align-items: baseline;
+      gap: 2px;
+      margin-left: auto;
+    }
+    .order-amount small {
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: #b8a48e;
+    }
+
+    .delete-item {
+      background: none;
+      border: none;
+      font-size: 1.2rem;
+      color: #cbbdb0;
+      cursor: pointer;
+      padding: 6px 8px;
+      border-radius: 30px;
+      transition: 0.15s;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .delete-item:hover {
+      background: #f0e4dc;
+      color: #a0522d;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: #b8a48e;
+      font-size: 0.95rem;
+      background: #faf8f5;
+      border-radius: 24px;
+      border: 1px dashed #ddd2c8;
+      font-weight: 400;
+    }
+    .empty-state span {
+      font-size: 2rem;
+      display: block;
+      margin-bottom: 10px;
+      opacity: 0.6;
+    }
+    .footer-note {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 0.7rem;
+      color: #cbbdb0;
+      letter-spacing: 0.3px;
+    }
+    .order-list::-webkit-scrollbar {
+      width: 5px;
+    }
+    .order-list::-webkit-scrollbar-track {
+      background: #f1ebe5;
+      border-radius: 10px;
+    }
+    .order-list::-webkit-scrollbar-thumb {
+      background: #cbbdb0;
+      border-radius: 10px;
+    }
+    @media (max-width: 480px) {
+      .summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .summary-value {
+        font-size: 1.1rem;
+      }
+      .app {
+        padding: 20px 14px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <div class="header">
+    <h1>提成手记</h1>
+    <div class="badge"><span>✂️</span> 定制设计师</div>
+  </div>
+
+  <!-- 四块汇总卡片 -->
+  <div class="summary-grid">
+    <div class="summary-card">
+      <div class="summary-label">累积金额</div>
+      <div class="summary-value" id="totalAllDisplay">0.00<small>元</small></div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-label">已到账</div>
+      <div class="summary-value" id="totalSettledDisplay">0.00<small>元</small></div>
+    </div>
+    <div class="summary-card highlight">
+      <div class="summary-label">待结算</div>
+      <div class="summary-value" id="totalPendingDisplay">0.00<small>元</small></div>
+    </div>
+    <div class="summary-card highlight">
+      <div class="summary-label">本月记录</div>
+      <div class="summary-value" id="totalThisMonthDisplay">0.00<small>元</small></div>
+    </div>
+  </div>
+
+  <!-- 月份筛选 -->
+  <div class="month-bar">
+    <label><span>📅</span> 筛选月份</label>
+    <input type="month" id="monthFilter">
+    <button class="clear-month" id="clearMonthBtn">全部</button>
+  </div>
+
+  <!-- 添加记录区域 (带玻璃门下单勾选) -->
+  <div class="add-section">
+    <div class="add-title"><span>📝</span> 记录一笔提成</div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>订单/客户</label>
+        <input type="text" id="orderName" placeholder="例：王女士·全屋定制" maxlength="30">
+      </div>
+      <div class="form-group">
+        <label>提成金额 (元)</label>
+        <input type="number" id="orderAmount" placeholder="0.00" min="0" step="0.01">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>日期</label>
+        <input type="date" id="orderDate">
+      </div>
+      <div class="form-group">
+        <label>备注 (选填)</label>
+        <input type="text" id="orderNote" placeholder="如：橱柜+衣柜" maxlength="20">
+      </div>
+    </div>
+
+    <!-- 玻璃门下单图标点选 -->
+    <div class="glass-check-row">
+      <label class="icon-btn">
+        <input type="checkbox" id="glassOrdered">
+        <span>🚪 已下单玻璃门</span>
+      </label>
+      <span class="hint">提醒您是否已下单</span>
+    </div>
+
+    <button class="btn-primary" id="addBtn"><span>+</span> 添加记录</button>
+  </div>
+
+  <!-- 记录列表 -->
+  <div class="list-header">
+    <h2>📋 提成明细 <span id="countBadge">0</span></h2>
+    <button class="clear-btn" id="clearAllBtn">清空全部</button>
+  </div>
+  <div class="order-list" id="orderList"></div>
+  <div class="footer-note">工资安装后结算 · 玻璃门别忘了下单</div>
+</div>
+
+<script>
+  (function(){
+    const STORAGE_KEY = 'designer_commission_v2';
+
+    // 数据模型: { id, name, amount, date, note, glassOrdered: bool, settled: bool }
+    let records = [];
+    let currentMonthFilter = ''; // 'YYYY-MM' 格式，空表示全部
+
+    // DOM
+    const monthFilterInput = document.getElementById('monthFilter');
+    const clearMonthBtn = document.getElementById('clearMonthBtn');
+    const orderNameInput = document.getElementById('orderName');
+    const orderAmountInput = document.getElementById('orderAmount');
+    const orderDateInput = document.getElementById('orderDate');
+    const orderNoteInput = document.getElementById('orderNote');
+    const glassOrderedCheckbox = document.getElementById('glassOrdered');
+    const addBtn = document.getElementById('addBtn');
+    const orderListEl = document.getElementById('orderList');
+    const totalAllDisplay = document.getElementById('totalAllDisplay');
+    const totalSettledDisplay = document.getElementById('totalSettledDisplay');
+    const totalPendingDisplay = document.getElementById('totalPendingDisplay');
+    const totalThisMonthDisplay = document.getElementById('totalThisMonthDisplay');
+    const countBadge = document.getElementById('countBadge');
+    const clearAllBtn = document.getElementById('clearAllBtn');
+
+    // 工具
+    function formatMoney(value) {
+      return Number(value).toFixed(2);
+    }
+
+    function escapeHtml(text) {
+      if (!text) return '';
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function getTodayMonthStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
+    }
+
+    // 设置默认日期为今天
+    function setDefaultDate() {
+      const today = new Date();
+      const yyyy = today.getFullYear();
+      const mm = String(today.getMonth() + 1).padStart(2, '0');
+      const dd = String(today.getDate()).padStart(2, '0');
+      orderDateInput.value = `${yyyy}-${mm}-${dd}`;
+    }
+
+    // 加载数据
+    function loadRecords() {
+      try {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        if (stored) {
+          const parsed = JSON.parse(stored);
+          if (Array.isArray(parsed)) {
+            records = parsed;
+          }
+        }
+      } catch (e) { records = []; }
+
+      // 确保字段完整，补全id、settled、glassOrdered
+      records = records.filter(r => r && typeof r === 'object').map((r, idx) => {
+        return {
+          id: r.id || Date.now() + idx + Math.random().toString(36).substring(2, 8),
+          name: r.name || '未命名',
+          amount: Number(r.amount) || 0,
+          date: r.date || getTodayMonthStr() + '-01',
+          note: r.note || '',
+          glassOrdered: r.glassOrdered === true,
+          settled: r.settled === true
+        };
+      });
+
+      // 如果之前没有月份筛选，默认为空（全部）
+      render();
+    }
+
+    function saveRecords() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+      } catch (e) {}
+    }
+
+    // ---- 计算汇总 ----
+    function calculateSummary() {
+      const now = new Date();
+      const currentMonthPrefix = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
+
+      let totalAll = 0, totalSettled = 0, totalPending = 0, totalThisMonth = 0;
+
+      records.forEach(r => {
+        const amt = Number(r.amount) || 0;
+        totalAll += amt;
+        if (r.settled) totalSettled += amt; else totalPending += amt;
+        // 本月记录：日期前缀匹配
+        if (r.date && r.date.startsWith(currentMonthPrefix)) {
+          totalThisMonth += amt;
+        }
+      });
+
+      totalAllDisplay.innerHTML = `${formatMoney(totalAll)}<small>元</small>`;
+      totalSettledDisplay.innerHTML = `${formatMoney(totalSettled)}<small>元</small>`;
+      totalPendingDisplay.innerHTML = `${formatMoney(totalPending)}<small>元</small>`;
+      totalThisMonthDisplay.innerHTML = `${formatMoney(totalThisMonth)}<small>元</small>`;
+    }
+
+    // 渲染列表
+    function render() {
+      // 更新汇总
+      calculateSummary();
+
+      // 过滤记录（月份）
+      let filtered = records;
+      if (currentMonthFilter) {
+        filtered = records.filter(r => r.date && r.date.startsWith(currentMonthFilter));
+      }
+
+      // 排序：日期降序，同日期按id降序
+      const sorted = [...filtered].sort((a, b) => {
+        if (a.date === b.date) return (b.id > a.id) ? 1 : -1;
+        return a.date < b.date ? 1 : -1;
+      });
+
+      // 更新计数
+      countBadge.textContent = sorted.length;
+
+      if (sorted.length === 0) {
+        orderListEl.innerHTML = `
+          <div class="empty-state">
+            <span>📭</span>
+            ${currentMonthFilter ? '当前月份没有记录' : '还没有提成记录，添加第一笔吧'}
+          </div>
+        `;
+        return;
+      }
+
+      let html = '';
+      sorted.forEach(record => {
+        const amountNum = Number(record.amount) || 0;
+        const amountStr = formatMoney(amountNum);
+        const dateDisplay = record.date ? record.date.replace(/-/g, '/') : '未填日期';
+        const glassOrdered = record.glassOrdered === true;
+        const settled = record.settled === true;
+
+        // 玻璃门状态标签
+        const glassTag = glassOrdered
+          ? `<span class="tag glass-yes">🚪 已下单玻璃门</span>`
+          : `<span class="tag glass-no">🚪 未下单玻璃门</span>`;
+
+        // 玻璃门切换按钮 (图标 + 文字)
+        const glassToggleHtml = `
+          <span class="glass-toggle ${glassOrdered ? 'checked' : ''}" data-id="${record.id}" data-action="toggle-glass" title="点击切换玻璃门下单状态">
+            <span class="glass-icon">${glassOrdered ? '🚪' : '🚪'}</span>
+            <span class="glass-text">${glassOrdered ? '已下单' : '未下单'}</span>
+          </span>
+        `;
+
+        // 到账状态切换按钮
+        const statusToggleHtml = `
+          <span class="status-toggle ${settled ? 'settled' : 'pending'}" data-id="${record.id}" data-action="toggle-settled" title="点击切换结算状态">
+            <span class="status-icon">${settled ? '✅' : '⏳'}</span>
+            <span>${settled ? '已到账' : '待结算'}</span>
+          </span>
+        `;
+
+        html += `
+          <div class="order-item" data-id="${record.id}">
+            <div class="order-info">
+              <div class="order-name-row">
+                <span class="order-name">${escapeHtml(record.name)}</span>
+                ${glassTag}
+                ${record.note ? `<span class="tag">${escapeHtml(record.note)}</span>` : ''}
+              </div>
+              <div class="order-meta">
+                <span>📅 ${dateDisplay}</span>
+                ${statusToggleHtml}
+                ${glassToggleHtml}
+              </div>
+            </div>
+            <div class="order-amount">
+              ¥${amountStr}<small></small>
+            </div>
+            <button class="delete-item" data-id="${record.id}" title="删除">✕</button>
+          </div>
+        `;
+      });
+
+      orderListEl.innerHTML = html;
+
+      // 绑定玻璃门切换
+      document.querySelectorAll('[data-action="toggle-glass"]').forEach(el => {
+        el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const id = el.dataset.id;
+          toggleGlass(id);
+        });
+      });
+
+      // 绑定结算状态切换
+      document.querySelectorAll('[data-action="toggle-settled"]').forEach(el => {
+        el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const id = el.dataset.id;
+          toggleSettled(id);
+        });
+      });
+
+      // 绑定删除
+      document.querySelectorAll('.delete-item').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const id = btn.dataset.id;
+          deleteRecordById(id);
+        });
+      });
+    }
+
+    // 切换玻璃门状态
+    function toggleGlass(id) {
+      const record = records.find(r => r.id === id);
+      if (record) {
+        record.glassOrdered = !record.glassOrdered;
+        saveRecords();
+        render();
+      }
+    }
+
+    // 切换结算状态
+    function toggleSettled(id) {
+      const record = records.find(r => r.id === id);
+      if (record) {
+        record.settled = !record.settled;
+        saveRecords();
+        render();
+      }
+    }
+
+    // 删除记录
+    function deleteRecordById(id) {
+      records = records.filter(r => r.id !== id);
+      saveRecords();
+      render();
+    }
+
+    // 添加记录
+    function addRecord() {
+      const name = orderNameInput.value.trim();
+      const amountRaw = orderAmountInput.value.trim();
+      const date = orderDateInput.value;
+      const note = orderNoteInput.value.trim();
+      const glassOrdered = glassOrderedCheckbox.checked;
+
+      if (!name) {
+        alert('请输入订单/客户名称');
+        orderNameInput.focus();
+        return;
+      }
+
+      if (!amountRaw) {
+        alert('请输入提成金额');
+        orderAmountInput.focus();
+        return;
+      }
+
+      const amountNum = parseFloat(amountRaw);
+      if (isNaN(amountNum) || amountNum < 0) {
+        alert('金额必须是大于等于0的数字');
+        orderAmountInput.value = '';
+        orderAmountInput.focus();
+        return;
+      }
+
+      const amount = Math.round(amountNum * 100) / 100;
+
+      let finalDate = date;
+      if (!finalDate) {
+        const today = new Date();
+        const yyyy = today.getFullYear();
+        const mm = String(today.getMonth() + 1).padStart(2, '0');
+        const dd = String(today.getDate()).padStart(2, '0');
+        finalDate = `${yyyy}-${mm}-${dd}`;
+      }
+
+      const newRecord = {
+        id: Date.now() + Math.random().toString(36).substring(2, 10),
+        name: name,
+        amount: amount,
+        date: finalDate,
+        note: note || '',
+        glassOrdered: glassOrdered,
+        settled: false  // 默认待结算
+      };
+
+      records.push(newRecord);
+      saveRecords();
+      render();
+
+      // 清空部分输入
+      orderNameInput.value = '';
+      orderAmountInput.value = '';
+      orderNoteInput.value = '';
+      glassOrderedCheckbox.checked = false; // 重置玻璃门勾选
+      orderNameInput.focus();
+    }
+
+    // 清空全部
+    function clearAll() {
+      if (records.length === 0) return;
+      if (confirm('确定要删除所有提成记录吗？此操作不可撤销。')) {
+        records = [];
+        saveRecords();
+        render();
+      }
+    }
+
+    // 月份筛选事件
+    function onMonthFilterChange() {
+      currentMonthFilter = monthFilterInput.value; // 'YYYY-MM' 或 ''
+      render();
+    }
+
+    function clearMonthFilter() {
+      monthFilterInput.value = '';
+      currentMonthFilter = '';
+      render();
+    }
+
+    // 初始化
+    function init() {
+      setDefaultDate();
+      loadRecords();
+
+      // 月份筛选默认显示当前月份？为了不限制显示，默认不填 (全部)
+      // 但为了让“本月记录”卡片有意义，汇总一直基于全部记录计算，无需筛选。
+      monthFilterInput.value = ''; 
+      currentMonthFilter = '';
+
+      // 事件监听
+      addBtn.addEventListener('click', addRecord);
+      clearAllBtn.addEventListener('click', clearAll);
+      monthFilterInput.addEventListener('change', onMonthFilterChange);
+      clearMonthBtn.addEventListener('click', clearMonthFilter);
+
+      // 回车快捷添加
+      const inputs = [orderNameInput, orderAmountInput, orderNoteInput];
+      inputs.forEach(input => {
+        input.addEventListener('keypress', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            addRecord();
+          }
+        });
+      });
+
+      // 点击日期框若无值则填入今天
+      orderDateInput.addEventListener('focus', () => {
+        if (!orderDateInput.value) setDefaultDate();
+      });
+    }
+
+    init();
+  })();
+</script>
+</body>
+</html>
